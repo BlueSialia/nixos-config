@@ -22,12 +22,12 @@
     };
   };
 
-  # Plasma-specific settings — these config files are what Plasma actually reads.
-  # home.pointerCursor only sets XDG cursor, which Plasma ignores.
+  # Plasma-specific settings
   home.activation.plasmaSettings = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+    $DRY_RUN_CMD echo "Applying Plasma settings..."
     KW=${pkgs.kdePackages.kconfig}/bin/kwriteconfig6
 
-    # Global theme — Breeze Dark (not just Breeze with dark colors)
+    # Global theme — Breeze Dark
     $KW --file kdeglobals --group KDE --key LookAndFeelPackage org.kde.breezedark.desktop
 
     # Cursor

@@ -5,15 +5,13 @@
     enable = true;
 
     # Policies coexist with Firefox Sync —
-    # sync handles bookmarks/passwords/extensions/history;
-    # policies handle system-level defaults and privacy.
     policies = {
       DisableTelemetry = true;
       DisableFirefoxStudies = true;
       DisablePocket = true;
-      DisableFirefoxAccounts = false; # keep sync enabled
+      DisableFirefoxAccounts = false;
       DisableFormHistory = false;
-      OfferToSaveLogins = false; # Bitwarden handles this
+      OfferToSaveLogins = false;
 
       # Privacy & security
       EnableTrackingProtection = {
@@ -34,7 +32,7 @@
         PreventInstalls = false;
       };
 
-      # Extensions (coexists with synced extensions)
+      # Extensions
       ExtensionSettings = {
         "uBlock0@raymondhill.net" = {
           installation_mode = "force_installed";

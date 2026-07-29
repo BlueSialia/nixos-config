@@ -3,5 +3,5 @@
 { nixpkgs-bitwarden }:
 
 final: prev: {
-  bitwarden-desktop = nixpkgs-bitwarden.legacyPackages.${prev.system}.bitwarden-desktop;
+  bitwarden-desktop = nixpkgs-bitwarden.legacyPackages.${prev.stdenv.hostPlatform.system}.bitwarden-desktop;
 }

@@ -9,7 +9,6 @@ let
       VDF_FILE="$HOME/.local/share/Steam/steamapps/libraryfolders.vdf"
 
       # Create steamapps directories only if the mount points actually exist
-      # (don't create local directories that would shadow the mounts)
       for p in /mnt/fast /mnt/slow; do
           if [ -d "$p" ]; then
               mkdir -p "$p/steamapps"
@@ -36,14 +35,12 @@ let
       fi
 
       # Find highest existing library entry index.
-      # Library entries look like: \t"0"  (tab, quoted integer, nothing else on the line)
       max_idx=$(grep $'^\t"[0-9][0-9]*"$' "$VDF_FILE" | grep -o '[0-9]*' | sort -n | tail -1)
       if [ -z "$max_idx" ]; then
           max_idx=0
       fi
 
-      # Locate the final closing brace — the one that closes the "libraryfolders" block.
-      # The file always ends with this brace (possibly with trailing whitespace).
+      # Locate the final closing brace.
       last_brace=$(grep -n '^[[:space:]]*}[[:space:]]*$' "$VDF_FILE" | tail -1 | cut -d: -f1)
 
       if [ -z "$last_brace" ]; then

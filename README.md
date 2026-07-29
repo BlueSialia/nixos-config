@@ -4,7 +4,7 @@ Declarative, modular, reproducible workstation configuration.
 
 ```sh
 nh os switch .#unblue-nixos
-nh home switch . -c bluesialia
+nh home switch . -c bluesialia -b hm-backup
 ```
 
 ---
@@ -15,15 +15,13 @@ On a fresh NixOS install, `nh` isn't available yet. First-time setup:
 
 ```sh
 # 1. Install NixOS from the ISO, then clone this repo
-git clone <repo-url> ~/Projects/workstation && cd ~/Projects/workstation
+git clone git@github.com:BlueSialia/nixos-config.git ~/Projects/nixos-config && cd ~/Projects/nixos-config
 # 2. Generate hardware config for the new machine
-sudo nixos-generate-config --show-hardware-config > hosts/<hostname>/hardware-configuration.nix
-# 3. Create hosts/<hostname>/configuration.nix (copy from an existing host)
-# 4. Add the host to flake.nix → nixosConfigurations
-# 5. Initial rebuild
-sudo nixos-rebuild switch --extra-experimental-features nix-command flakes --flake .#<hostname>
-home-manager switch --extra-experimental-features nix-command flakes --flake .#<username>
-# 6. From now on, use the shortcuts above
+sudo nixos-generate-config --show-hardware-config > hosts/unblue-nixos/hardware-configuration.nix
+# 3. Initial rebuild
+sudo nixos-rebuild switch --option experimental-features "nix-command flakes" --flake .#unblue-nixos
+home-manager switch --option experimental-features "nix-command flakes" --flake .#bluesialia
+# 4. From now on, use the shortcuts above
 ```
 
 ---
@@ -81,13 +79,14 @@ Ask before adding: *Is it a service or a user app? Is there already a module for
 * **`mise`** manages language runtimes (Rust, Node, Deno, Python, Java, Kotlin, Bun, Go) — NixOS handles system packages, mise handles dev toolchains
 * **Firefox** as the browser, **Zed** as the editor
 * **Bitwarden** for passwords and SSH agent — no plaintext secrets in `~/.ssh`
+  * The SSH agent socket is configured at `~/.bitwarden-ssh-agent.sock`
+  * You must enable the Bitwarden desktop app's SSH agent feature manually:
+    **Settings → SSH Agent → Enable SSH Agent**
 
 ### Audio
 
 * PipeWire + WirePlumber, PulseAudio disabled, JACK enabled for MIDI
 * Four virtual sinks: `Default`, `Media`, `Copyright`, `Communications`
-* Two virtual sources: `Default Mic`, `Comms Mic`
-* DSP via PipeWire filter-chains, routing via WirePlumber policy
 * Hardware fan-out
 * Visual inspection via `qpwgraph`
 * MIDI controller → custom daemon for volume/mute/routing control

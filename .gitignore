@@ -3,5 +3,3 @@ result-*
 .direnv/
 *.swp
 *~
-
-hosts/unblue-nixos/hardware-configuration.nix

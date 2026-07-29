@@ -30,7 +30,7 @@
           })
 
           {
-            home-manager.backupFileExtension = "hm-backup";
+            home-manager.backupCommand = "mv -f \"$src\" \"$dst\"";
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
 
