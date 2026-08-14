@@ -1,3 +1,5 @@
+{ ... }:
+
 {
   services.xserver.enable = true;
 
@@ -21,6 +23,4 @@
   };
 
   console.keyMap = "es";
-
-  services.printing.enable = true;
 }

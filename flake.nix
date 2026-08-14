@@ -11,46 +11,74 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-bitwarden, home-manager, ... }: {
-    nixosConfigurations = {
-      unblue-nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixpkgs-bitwarden,
+      home-manager,
+      plasma-manager,
+      ...
+    }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
 
-        modules = [
-          ./hosts/unblue-nixos/configuration.nix
-
-          home-manager.nixosModules.home-manager
-
-          ({ ... }: {
-            nixpkgs.overlays = [
-              (import ./lib/overlays/bitwarden.nix { inherit nixpkgs-bitwarden; })
-            ];
-          })
-
-          {
-            home-manager.backupCommand = "mv -f \"$src\" \"$dst\"";
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-
-            home-manager.users.bluesialia = import ./home/bluesialia;
-          }
+      # Standalone Home Manager pkgs: same nixpkgs config and bitwarden overlay
+      # as the NixOS system, so both paths see identical packages.
+      homePkgs = import nixpkgs {
+        inherit system;
+        config = (import ./lib/nixpkgs-config.nix).nixpkgs.config;
+        overlays = [
+          (import ./lib/overlays/bitwarden.nix { inherit nixpkgs-bitwarden; })
         ];
       };
-    };
-
-    homeConfigurations = {
-      bluesialia = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs {
-          system = "x86_64-linux";
-          config = (import ./lib/nixpkgs-config.nix).nixpkgs.config;
-          overlays = [
-            (import ./lib/overlays/bitwarden.nix { inherit nixpkgs-bitwarden; })
+    in
+    {
+      nixosConfigurations = {
+        unblue-nixos = nixpkgs.lib.nixosSystem {
+          inherit system;
+          modules = [
+            ./hosts/unblue-nixos/configuration.nix
           ];
         };
-        modules = [ ./home/bluesialia ];
+      };
+
+      homeConfigurations = {
+        bluesialia = home-manager.lib.homeManagerConfiguration {
+          pkgs = homePkgs;
+          modules = [
+            plasma-manager.homeModules.plasma-manager
+            ./home/bluesialia
+          ];
+        };
+      };
+
+      formatter.${system} = pkgs.nixfmt;
+
+      checks.${system} = {
+        nixosSystem = self.nixosConfigurations.unblue-nixos.config.system.build.toplevel;
+        homeManager = self.homeConfigurations.bluesialia.activationPackage;
+      };
+
+      devShells.${system}.default = pkgs.mkShell {
+        packages = with pkgs; [
+          deadnix
+          nil
+          nixfmt
+          statix
+        ];
+        shellHook = ''
+          export PATH="$HOME/.local/share/mise/shims:$PATH"
+        '';
       };
     };
-  };
 }

@@ -1,13 +1,15 @@
 { pkgs, ... }:
 
 {
-  imports = [
-    ../../lib/nixpkgs-config.nix
-  ];
-
   environment.systemPackages = with pkgs; [
-    home-manager
+    ethtool
+    ffmpeg
+    file
+    lz4
+    p7zip
     pciutils
+    unrar
     usbutils
+    zstd
   ];
 }

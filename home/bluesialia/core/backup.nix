@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ lib, ... }:
 
 {
   home.activation.cleanupStaleBackups = lib.hm.dag.entryBefore [ "checkFilesChanged" ] ''

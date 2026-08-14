@@ -1,5 +1,5 @@
 {
-  virtualisation.docker = {
-    enable = true;
-  };
+  imports = [
+    ./docker.nix
+  ];
 }

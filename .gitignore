@@ -1,5 +1,7 @@
 result
 result-*
 .direnv/
+*.fuse_hidden*
+*.hm-backup
 *.swp
 *~

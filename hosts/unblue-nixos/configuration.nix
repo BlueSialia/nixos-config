@@ -5,6 +5,10 @@
     ./hardware-configuration.nix
     ./storage.nix
 
+    # Shared nixpkgs config (allowUnfree for the Brother driver, insecure Electron
+    # for bitwarden) — the standalone Home Manager config references it too.
+    ../../lib/nixpkgs-config.nix
+
     ../../modules/audio
     ../../modules/core
     ../../modules/desktop
@@ -57,7 +61,12 @@
     isNormalUser = true;
     description = "Jorge Domínguez Arnáez";
     shell = pkgs.fish;
-    extraGroups = [ "docker" "networkmanager" "wheel" ];
+    extraGroups = [
+      "docker"
+      "gamemode"
+      "networkmanager"
+      "wheel"
+    ];
   };
 
   system.stateVersion = "26.05";

@@ -40,7 +40,7 @@ If something must be configured manually more than once, it should become declar
 # Repository structure
 
 ```
-├── flake.nix              # nixos-26.05 + home-manager
+├── flake.nix              # nixos-26.05 + home-manager, devShell
 ├── hosts/                 # Machine-specific: hardware, boot, hostname, user
 ├── modules/               # Reusable NixOS modules (system-level)
 │   ├── audio/             #   PipeWire, WirePlumber
@@ -49,7 +49,7 @@ If something must be configured manually more than once, it should become declar
 │   ├── gaming/            #   Steam, gamemode, gamescope, mangohud
 │   ├── hardware/          #   NVIDIA, storage, bluetooth
 │   ├── networking/        #   NetworkManager, firewall, Sunshine
-│   ├── services/          #   OpenSSH
+│   ├── services/          #   OpenSSH, printing
 │   └── virtualization/    #   Docker
 ├── home/                  # Home Manager (user-level)
 │   └── bluesialia/
@@ -57,8 +57,8 @@ If something must be configured manually more than once, it should become declar
 │       ├── desktop/       #   GUI apps (audio, media, apps)
 │       ├── development/   #   mise, dev CLI tools
 │       ├── gaming/        #   Emulators, launchers
-│       └── shell/         #   bash, git, ssh, CLI tools, aliases
-└── lib/                   # Shared Nix helper functions
+│       └── shell/         #   bash, fish, shared aliases, git, ssh, CLI tools
+└── lib/                   # Shared nixpkgs config + overlays
 ```
 
 ### Where things go
