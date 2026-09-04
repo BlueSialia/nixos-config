@@ -85,6 +85,12 @@
     "dock": "right",
     "tool_permissions": {
       "tools": {
+        "mcp:mcp-server-context7:query-docs": {
+          "default": "allow"
+        },
+        "mcp:mcp-server-context7:resolve-library-id": {
+          "default": "allow"
+        },
         "terminal": {
           "always_confirm": [
             {
@@ -166,18 +172,12 @@
       }
     },
     "default_model": {
-      "effort": "high",
+      "effort": "medium",
       "enable_thinking": true,
-      "provider": "deepseek",
-      "model": "deepseek-v4-pro"
+      "provider": "openai",
+      "model": "gpt-5.6-luna"
     },
     "favorite_models": [
-      {
-        "provider": "openai",
-        "model": "gpt-5.4-mini",
-        "enable_thinking": true,
-        "effort": "medium"
-      },
       {
         "provider": "openrouter",
         "model": "qwen/qwen3-coder:free",
@@ -197,7 +197,7 @@
       },
       {
         "provider": "openai",
-        "model": "gpt-5.4-nano",
+        "model": "gpt-5.6-luna",
         "enable_thinking": true,
         "effort": "medium"
       }

@@ -7,6 +7,9 @@
     # Pinned to the last nixpkgs revision containing bitwarden-desktop 2025.12.1
     nixpkgs-bitwarden.url = "github:NixOS/nixpkgs/615fd647ecdbb02ddac68f08563771e3153002ad";
 
+    # Track zed-editor from nixpkgs-unstable; nixos-26.05 lags far behind upstream.
+    nixpkgs-zed.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -24,6 +27,7 @@
       self,
       nixpkgs,
       nixpkgs-bitwarden,
+      nixpkgs-zed,
       home-manager,
       plasma-manager,
       ...
@@ -32,13 +36,14 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
 
-      # Standalone Home Manager pkgs: same nixpkgs config and bitwarden overlay
-      # as the NixOS system, so both paths see identical packages.
+      # Standalone Home Manager pkgs: same nixpkgs config as the NixOS system,
+      # plus overlays that pin/track specific packages (bitwarden, zed).
       homePkgs = import nixpkgs {
         inherit system;
         config = (import ./lib/nixpkgs-config.nix).nixpkgs.config;
         overlays = [
           (import ./lib/overlays/bitwarden.nix { inherit nixpkgs-bitwarden; })
+          (import ./lib/overlays/zed.nix { inherit nixpkgs-zed; })
         ];
       };
     in
